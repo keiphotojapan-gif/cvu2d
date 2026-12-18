@@ -1,0 +1,1844 @@
+<!DOCTYPE html><html lang="ja" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CVU2D — ファイル選択</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0068D1',
+        'light-primary-pressed': '#0051A8',
+        'light-on-primary': '#FFFFFF',
+        'light-tint': '#0068D1',
+        'light-tint-surface': '#E5F1FC',
+        'light-surface': '#F2F2F7',
+        'light-on-surface': '#000000',
+        'light-surface-secondary': '#FFFFFF',
+        'light-on-surface-secondary': '#000000',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#000000',
+        'light-text-secondary': '#636366',
+        'light-text-tertiary': '#6C6C70',
+        'light-disabled-bg': '#E5E5EA',
+        'light-disabled-fg': '#6C6C70',
+        'light-separator': '#D1D1D6',
+        'light-success': '#1F7A34',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#D70015',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#0068D1',
+        'dark-primary-pressed': '#0056B3',
+        'dark-on-primary': '#FFFFFF',
+        'dark-tint': '#2E9FFF',
+        'dark-tint-surface': '#0F2740',
+        'dark-surface': '#000000',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1E',
+        'dark-on-surface-secondary': '#FFFFFF',
+        'dark-surface-elevated': '#2C2C2E',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-text-secondary': '#98989D',
+        'dark-text-tertiary': '#8E8E93',
+        'dark-disabled-bg': '#2C2C2E',
+        'dark-disabled-fg': '#8E8E93',
+        'dark-separator': '#38383A',
+        'dark-success': '#30D158',
+        'dark-on-success': '#000000',
+        'dark-warning': '#FF9F0A',
+        'dark-on-warning': '#000000',
+        'dark-error': '#FF5B51',
+        'dark-on-error': '#000000',
+      },
+      borderRadius: {
+        'sm': '20px',
+        'card-inner': '20px',
+        'DEFAULT': '28px',
+        'md': '28px',
+        'nav-inner': '9999px',
+        'lg': '36px',
+        'sheet': '44px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'page-margin': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+      },
+      fontFamily: {
+        'display': ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+        'headline': ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+        'body': ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+        'label': ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+        'mono': ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.36px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.26px', fontWeight: '600' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.08px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.08px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '17px', letterSpacing: '-0.08px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tap-response': '120ms',
+        'sheet-enter': '360ms',
+        'sheet-exit': '280ms',
+        'state-transition': '280ms',
+      },
+      transitionDelay: {
+        'tap-response': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+        'state-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-response': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'sheet-enter': 'cubic-bezier(0.32, 0.72, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.32, 0, 0.67, 0)',
+        'state-transition': 'cubic-bezier(0.23, 1, 0.32, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* ==========================================================================
+   CVU2D — iOS 27 Interactive Liquid Glass Indicators & Semantic Color Tokens
+   ========================================================================== */
+
+:root {
+  --cvu-primary: #0068D1;
+  --cvu-primary-pressed: #0051A8;
+  --cvu-on-primary: #FFFFFF;
+  --cvu-tint: #0068D1;
+  --cvu-fg: #000000;
+  --cvu-fg-secondary: #636366;
+  --cvu-glass-fg: #000000;
+  --cvu-glass-fg-secondary: #636366;
+  --cvu-glass-tint: #0068D1;
+}
+
+.dark {
+  --cvu-primary: #0068D1;
+  --cvu-primary-pressed: #0056B3;
+  --cvu-on-primary: #FFFFFF;
+  --cvu-tint: #2E9FFF;
+  --cvu-fg: #FFFFFF;
+  --cvu-fg-secondary: #98989D;
+  --cvu-glass-fg: #FFFFFF;
+  --cvu-glass-fg-secondary: #98989D;
+  --cvu-glass-tint: #2E9FFF;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --cvu-glass-fg-secondary: #3A3A3C;
+  }
+  .dark {
+    --cvu-glass-fg-secondary: #AEAEB2;
+  }
+}
+
+.cvu-dock-tablist,
+.cvu-seg-tablist {
+  --pill-x: 0px;
+  --pill-y: 0px;
+  --pill-w: 0px;
+  --pill-h: 0px;
+  --pill-glass: 0;
+  --pill-stretch: 0;
+  --pill-ready: 0;
+
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cvu-dock-tablist {
+  touch-action: none;
+}
+
+.cvu-seg-tablist {
+  touch-action: pan-y;
+}
+
+.cvu-dock-tablist > a,
+.cvu-dock-tablist > button,
+.cvu-seg-tablist > button,
+.cvu-seg-tablist > a {
+  position: relative;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bottom Tab Bar Floating Liquid Glass Pill */
+.cvu-dock-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pill-w);
+  height: var(--pill-h);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--pill-ready);
+
+  background-color: rgba(0, 104, 209, calc(0.08 + var(--pill-glass) * 0.03));
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(0.62 + var(--pill-glass) * 0.24)) 0%,
+    rgba(255, 255, 255, calc(0.20 + var(--pill-glass) * 0.14)) 55%,
+    rgba(255, 255, 255, calc(0.36 + var(--pill-glass) * 0.20)) 100%
+  );
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, calc(0.55 + var(--pill-glass) * 0.35)),
+    inset 0 -1px 1.5px rgba(255, 255, 255, calc(0.15 + var(--pill-glass) * 0.25)),
+    0 0 0 calc(0.5px + var(--pill-glass) * 0.5px)
+      rgba(255, 255, 255, calc(0.24 + var(--pill-glass) * 0.42)),
+    0 calc(2px + var(--pill-glass) * 6px) calc(8px + var(--pill-glass) * 14px)
+      rgba(0, 104, 209, calc(0.04 + var(--pill-glass) * 0.14));
+
+  transform: translate3d(var(--pill-x), var(--pill-y), 0)
+    scaleX(calc(1 + var(--pill-glass) * 0.05 + var(--pill-stretch) * 0.10))
+    scaleY(calc(1 + var(--pill-glass) * 0.07 - var(--pill-stretch) * 0.03));
+  transform-origin: center center;
+  will-change: transform, width, opacity;
+}
+
+.dark .cvu-dock-pill {
+  background-color: rgba(46, 159, 255, calc(0.11 - var(--pill-glass) * 0.03));
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(0.02 + var(--pill-glass) * 0.26)) 0%,
+    rgba(255, 255, 255, calc(0.01 + var(--pill-glass) * 0.08)) 55%,
+    rgba(255, 255, 255, calc(0.01 + var(--pill-glass) * 0.14)) 100%
+  );
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, calc(0.14 + var(--pill-glass) * 0.5)),
+    inset 0 -1px 1.5px rgba(255, 255, 255, calc(0.04 + var(--pill-glass) * 0.18)),
+    0 0 0 calc(0.5px + var(--pill-glass) * 0.5px)
+      rgba(255, 255, 255, calc(0.10 + var(--pill-glass) * 0.32)),
+    0 calc(3px + var(--pill-glass) * 8px) calc(10px + var(--pill-glass) * 16px)
+      rgba(0, 0, 0, calc(0.16 + var(--pill-glass) * 0.22));
+}
+
+/* Segmented Control / Sliding Tab Pill */
+.cvu-seg-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pill-w);
+  height: var(--pill-h);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--pill-ready);
+
+  background-color: rgba(255, 255, 255, calc(1 - var(--pill-glass) * 0.62));
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(0.55 + var(--pill-glass) * 0.25)) 0%,
+    rgba(255, 255, 255, calc(0.16 * var(--pill-glass))) 55%,
+    rgba(255, 255, 255, calc(0.32 * var(--pill-glass))) 100%
+  );
+  backdrop-filter: blur(calc(var(--pill-glass) * 12px))
+    saturate(calc(100% + var(--pill-glass) * 95%))
+    brightness(calc(100% + var(--pill-glass) * 6%));
+  -webkit-backdrop-filter: blur(calc(var(--pill-glass) * 12px))
+    saturate(calc(100% + var(--pill-glass) * 95%))
+    brightness(calc(100% + var(--pill-glass) * 6%));
+  box-shadow:
+    0 calc(2px + var(--pill-glass) * 4px) calc(7px + var(--pill-glass) * 12px)
+      rgba(0, 0, 0, calc(0.08 + var(--pill-glass) * 0.08)),
+    0 0 0 calc(0.5px + var(--pill-glass) * 0.5px)
+      rgba(255, 255, 255, calc(0.65 + var(--pill-glass) * 0.25)),
+    inset 0 1px 1.5px rgba(255, 255, 255, calc(0.85 + var(--pill-glass) * 0.15));
+
+  transform: translate3d(var(--pill-x), var(--pill-y), 0)
+    scaleX(calc(1 + var(--pill-glass) * 0.04 + var(--pill-stretch) * 0.09))
+    scaleY(calc(1 + var(--pill-glass) * 0.06 - var(--pill-stretch) * 0.025));
+  transform-origin: center center;
+  will-change: transform, width, opacity;
+}
+
+.dark .cvu-seg-pill {
+  background-color: rgba(36, 36, 38, calc(1 - var(--pill-glass) * 0.58));
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(0.02 + var(--pill-glass) * 0.26)) 0%,
+    rgba(255, 255, 255, calc(0.00 + var(--pill-glass) * 0.08)) 55%,
+    rgba(255, 255, 255, calc(0.01 + var(--pill-glass) * 0.14)) 100%
+  );
+  box-shadow:
+    0 calc(2px + var(--pill-glass) * 5px) calc(8px + var(--pill-glass) * 14px)
+      rgba(0, 0, 0, calc(0.32 + var(--pill-glass) * 0.18)),
+    0 0 0 calc(0.5px + var(--pill-glass) * 0.5px)
+      rgba(255, 255, 255, calc(0.10 + var(--pill-glass) * 0.30)),
+    inset 0 1px 1.5px rgba(255, 255, 255, calc(0.10 + var(--pill-glass) * 0.45));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cvu-dock-pill {
+    background-color: #E5F1FC;
+    background-image: none;
+  }
+  .dark .cvu-dock-pill {
+    background-color: #0F2740;
+    background-image: none;
+  }
+  .cvu-seg-pill {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: #FFFFFF;
+    background-image: none;
+  }
+  .dark .cvu-seg-pill {
+    background-color: #2C2C2E;
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvu-dock-pill,
+  .cvu-seg-pill {
+    transition: none !important;
+  }
+}
+</style>
+  <style>/* ==========================================================================
+   CVU2D — iOS 27 Edge-to-Edge Layout, Scroll Edge Effect & Navigation Shell
+   ========================================================================== */
+
+html, body {
+  min-height: 884px;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cvu-page-root {
+  min-height: 884px;
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+/* iOS 27 Scroll Edge Effect: Top & Bottom progressive blur + surface fade */
+.cvu-scroll-edge-top {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  height: calc(env(safe-area-inset-top, 0px) + 96px);
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 242, 247, 0.94) 0%,
+    rgba(242, 242, 247, 0.72) 48%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+}
+
+.dark .cvu-scroll-edge-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.68) 48%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.cvu-scroll-edge-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  height: calc(env(safe-area-inset-bottom, 0px) + 108px);
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(
+    to top,
+    rgba(242, 242, 247, 0.96) 0%,
+    rgba(242, 242, 247, 0.74) 52%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to top, #000 0%, #000 56%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 56%, transparent 100%);
+}
+
+.dark .cvu-scroll-edge-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.70) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.cvu-scroll-edge-bottom--compact {
+  height: calc(env(safe-area-inset-bottom, 0px) + 84px);
+}
+
+/* Floating Liquid Glass Top Navigation Shell */
+.cvu-nav-shell {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  z-index: 40;
+  pointer-events: none;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cvu-nav-shell > * {
+  pointer-events: auto;
+}
+
+.cvu-nav-shell .cvu-nav-title-wrap {
+  pointer-events: none;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cvu-nav-inline-title {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cvu-nav-shell[data-scrolled="true"] .cvu-nav-inline-title,
+.cvu-nav-inline-title[data-always-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Liquid Glass Bottom Shell */
+.cvu-bottom-shell {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  z-index: 40;
+  pointer-events: none;
+  padding: 8px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cvu-bottom-shell > * {
+  pointer-events: auto;
+}
+
+/* Reusable Floating Liquid Glass Pill / Button */
+.cvu-glass-pill {
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.25),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.dark .cvu-glass-pill {
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+  background: linear-gradient(180deg, rgba(44, 44, 46, 0.76) 0%, rgba(28, 28, 30, 0.62) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Apple HIG Modal / Alert / Action Sheet Overlay Layers */
+.cvu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.cvu-modal-backdrop[role="alertdialog"] {
+  align-items: center;
+}
+
+.dark .cvu-modal-backdrop {
+  background: rgba(0, 0, 0, 0.54);
+}
+
+.cvu-alert-card {
+  width: min(300px, calc(100% - 48px));
+  border-radius: 28px;
+  overflow: hidden;
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 20px 48px rgba(0, 0, 0, 0.18);
+}
+
+.dark .cvu-alert-card {
+  background: rgba(44, 44, 46, 0.88);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 24px 56px rgba(0, 0, 0, 0.56);
+}
+
+.cvu-sheet-surface {
+  overflow: hidden;
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 -8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.dark .cvu-sheet-surface {
+  background: rgba(28, 28, 30, 0.88);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.20),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 -8px 36px rgba(0, 0, 0, 0.48);
+}
+
+/* Safe Content Padding under Floating Bars */
+.cvu-main-with-nav {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 84px);
+}
+
+.cvu-main-with-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 128px);
+}
+
+.cvu-main-with-home-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 188px);
+}
+
+.cvu-main-with-cta {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+}
+
+/* iOS Push / Pop Screen Transitions */
+@keyframes cvuPushIn {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cvuModalIn {
+  from {
+    opacity: 0.88;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cvuSheetSlideUp {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 48px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cvu-enter-push {
+  animation: cvuPushIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cvu-enter-modal {
+  animation: cvuModalIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cvu-modal-backdrop[role="dialog"]:not([hidden]) > * {
+  animation: cvuSheetSlideUp 360ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tabular-nums,
+.font-mono,
+[data-design-text-token^="mono"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cvu-scroll-edge-top,
+  .cvu-scroll-edge-bottom,
+  .cvu-glass-pill,
+  .cvu-alert-card,
+  .cvu-sheet-surface {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .cvu-glass-pill,
+  .cvu-alert-card,
+  .cvu-sheet-surface {
+    background: #FFFFFF !important;
+    border: 1px solid #D1D1D6;
+  }
+  .dark .cvu-glass-pill,
+  .dark .cvu-alert-card,
+  .dark .cvu-sheet-surface {
+    background: #1C1C1E !important;
+    border: 1px solid #38383A;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .cvu-glass-pill,
+  .cvu-alert-card,
+  .cvu-sheet-surface {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.14);
+  }
+  .dark .cvu-glass-pill,
+  .dark .cvu-alert-card,
+  .dark .cvu-sheet-surface {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.36), 0 12px 32px rgba(0, 0, 0, 0.56);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvu-enter-push,
+  .cvu-enter-modal,
+  .cvu-modal-backdrop[role="dialog"]:not([hidden]) > *,
+  .cvu-nav-inline-title {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+</style>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .liquid-glass {
+      backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+    }
+    .dark .liquid-glass {
+      backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .liquid-glass {
+      backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+    }
+    .dark .liquid-glass {
+      backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+    }
+    .fresnel-rim-dark {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    @supports (corner-shape: superellipse(1.25)) {
+      .squircle { corner-shape: superellipse(1.25); }
+    }
+    @media (hover: hover) {
+      .row-hover:hover { background-color: rgba(255, 255, 255, 0.04); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="cvu-page-root cvu-enter-push" data-swipe-back="true" data-back-href="../home/Home.html">
+
+    <!-- iOS 27 Scroll Edge Effects -->
+    <div class="cvu-scroll-edge-top" aria-hidden="true"></div>
+    <div class="cvu-scroll-edge-bottom cvu-scroll-edge-bottom--compact" aria-hidden="true"></div>
+
+    <!-- Floating Liquid Glass Top Navigation -->
+    <header id="cvu-nav-shell" data-scrolled="false" class="cvu-nav-shell">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component- data-component-variant="icon" data-nav-back="../home/Home.html" aria-label="戻る" class="cvu-glass-pill inline-flex items-center justify-center shrink-0 w-12 h-12 rounded-full text-light-on-surface dark:text-dark-on-surface transition-transform duration-tap-response ease-spring active:scale-[0.94]">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+      <div class="cvu-nav-title-wrap">
+        <span data-design-text-token="headline-md" class="cvu-nav-inline-title font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">ファイルを選択</span>
+      </div>
+      <button type="button" id="clear-selection-btn" class="cvu-glass-pill shrink-0 min-h-12 px-md rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+        <span data-design-text-token="label-md" class="font-label text-label-md">解除</span>
+      </button>
+    </header>
+
+    <!-- Main File List & Selected Preview -->
+    <main class="flex-1 cvu-main-with-nav cvu-main-with-cta px-page-margin flex flex-col gap-xl">
+
+      <div class="flex flex-col gap-md pt-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tracking-tight text-light-on-surface dark:text-dark-on-surface">ファイルを選択</h1>
+
+        <!-- Category Horizontal Scrollable Tabs -->
+        <div id="category-tablist" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="コンテンツ種別" class="cvu-seg-tablist flex items-center gap-xs overflow-x-auto pb-xs">
+          <span class="cvu-seg-pill" aria-hidden="true"></span>
+          <button role="tab" data-cat="all" aria-selected="true" class="shrink-0 min-h-12 px-lg rounded-full text-light-primary dark:text-dark-tint transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">最近</span>
+          </button>
+          <button role="tab" data-cat="image" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">写真</span>
+          </button>
+          <button role="tab" data-cat="video" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">動画</span>
+          </button>
+          <button role="tab" data-cat="file" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ファイル</span>
+          </button>
+          <button role="tab" data-cat="folder" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">フォルダ</span>
+          </button>
+          <button role="tab" data-cat="text" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">テキスト</span>
+          </button>
+          <button role="tab" data-cat="url" aria-selected="false" class="shrink-0 min-h-12 px-lg rounded-full text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-tap-response">
+            <span data-design-text-token="label-md" class="font-label text-label-md">URL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Preview Strip -->
+      <section aria-labelledby="selected-preview-heading" id="selected-strip" class="flex flex-col gap-sm">
+        <h2 id="selected-preview-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">選択済み</h2>
+        <div class="flex items-center gap-sm overflow-x-auto -mx-page-margin px-page-margin pb-xs" id="selected-chips">
+          <button type="button" data-file-name="Architecture_v4.pdf" data-file-icon="description" data-file-size="18.4 MB" data-file-date="今日 14:22" data-file-mime="application/pdf" data-file-hash="sha256:9f84…e12c" class="selected-chip-btn squircle shrink-0 flex items-center gap-sm px-md py-sm min-h-12 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-separator/40 dark:border-dark-separator/60 transition-transform duration-tap-response active:scale-[0.97]">
+            <span class="material-symbols-outlined text-lg text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Architecture_v4.pdf</span>
+          </button>
+          <button type="button" data-file-name="Prototype_Demo.mov" data-file-icon="movie" data-file-size="124.4 MB" data-file-date="昨日" data-file-mime="video/quicktime" data-file-hash="sha256:3a71…b094" class="selected-chip-btn squircle shrink-0 flex items-center gap-sm px-md py-sm min-h-12 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-separator/40 dark:border-dark-separator/60 transition-transform duration-tap-response active:scale-[0.97]">
+            <span class="material-symbols-outlined text-lg text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">movie</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Prototype_Demo.mov</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Multi-Select File List -->
+      <section aria-labelledby="recent-files-heading" class="flex flex-col gap-md">
+        <h2 id="recent-files-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">最近使用した項目</h2>
+        <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="squircle rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary divide-y divide-light-separator dark:divide-dark-separator overflow-hidden">
+          <!-- Item 1 (Selected) -->
+          <li data-category="file">
+            <button type="button" data-size-mb="18.4" data-selected="true" class="file-row row-hover w-full px-lg py-md min-h-12 flex items-center justify-between gap-md text-left transition-all duration-tap-response ease-tap-response active:scale-[0.99]">
+              <div class="flex items-center gap-md min-w-0 flex-1">
+                <span class="material-symbols-outlined text-2xl shrink-0 text-light-on-surface dark:text-dark-on-surface" aria-hidden="true">description</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Architecture_v4.pdf</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">18.4 MB · 今日 10:42</span>
+                </div>
+              </div>
+              <span class="check-icon material-symbols-outlined text-2xl text-light-on-surface dark:text-dark-on-surface shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </button>
+          </li>
+
+          <!-- Item 2 (Selected) -->
+          <li data-category="video">
+            <button type="button" data-size-mb="124.4" data-selected="true" class="file-row row-hover w-full px-lg py-md min-h-12 flex items-center justify-between gap-md text-left transition-all duration-tap-response ease-tap-response active:scale-[0.99]">
+              <div class="flex items-center gap-md min-w-0 flex-1">
+                <span class="material-symbols-outlined text-2xl shrink-0 text-light-on-surface dark:text-dark-on-surface" aria-hidden="true">movie</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Prototype_Demo.mov</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">124.4 MB · 今日 09:15</span>
+                </div>
+              </div>
+              <span class="check-icon material-symbols-outlined text-2xl text-light-on-surface dark:text-dark-on-surface shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </button>
+          </li>
+
+          <!-- Item 3 (Unselected) -->
+          <li data-category="folder">
+            <button type="button" data-size-mb="4.2" data-selected="false" class="file-row row-hover w-full px-lg py-md min-h-12 flex items-center justify-between gap-md text-left transition-all duration-tap-response ease-tap-response active:scale-[0.99]">
+              <div class="flex items-center gap-md min-w-0 flex-1">
+                <span class="material-symbols-outlined text-2xl shrink-0 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">folder</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Design_Assets_2026</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">4.2 MB · 14項目</span>
+                </div>
+              </div>
+              <span class="check-icon material-symbols-outlined text-2xl text-light-text-tertiary dark:text-dark-text-tertiary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </li>
+
+          <!-- Item 4 (Unselected) -->
+          <li data-category="image">
+            <button type="button" data-size-mb="6.8" data-selected="false" class="file-row row-hover w-full px-lg py-md min-h-12 flex items-center justify-between gap-md text-left transition-all duration-tap-response ease-tap-response active:scale-[0.99]">
+              <div class="flex items-center gap-md min-w-0 flex-1">
+                <span class="material-symbols-outlined text-2xl shrink-0 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">image</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">IMG_4821.HEIC</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">6.8 MB · 昨日</span>
+                </div>
+              </div>
+              <span class="check-icon material-symbols-outlined text-2xl text-light-text-tertiary dark:text-dark-text-tertiary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </li>
+
+          <!-- Item 5 (Unselected) -->
+          <li data-category="text">
+            <button type="button" data-size-mb="0.4" data-selected="false" class="file-row row-hover w-full px-lg py-md min-h-12 flex items-center justify-between gap-md text-left transition-all duration-tap-response ease-tap-response active:scale-[0.99]">
+              <div class="flex items-center gap-md min-w-0 flex-1">
+                <span class="material-symbols-outlined text-2xl shrink-0 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">article</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">Release_Notes.md</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">0.4 MB · 12月16日</span>
+                </div>
+              </div>
+              <span class="check-icon material-symbols-outlined text-2xl text-light-text-tertiary dark:text-dark-text-tertiary shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </li>
+        </ul>
+        <div id="file-empty-state" class="squircle rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary p-xl text-center flex flex-col items-center gap-sm" hidden>
+          <span class="material-symbols-outlined text-3xl text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">該当する項目がありません</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Liquid Glass Summary & Share Bar -->
+    <footer class="cvu-bottom-shell">
+      <div class="liquid-glass fresnel-rim-dark squircle rounded-lg border border-light-separator/70 dark:border-dark-separator/80 p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col min-w-0">
+          <span id="selection-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums truncate">2件を選択</span>
+          <span id="selection-size" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary truncate">合計 142.8 MB</span>
+        </div>
+        <a href="../recipient-picker/RecipientPicker.html" data-component-id="button-primary" data-component- data-component-variant="primary" id="share-cta" class="shrink-0 inline-flex items-center justify-center min-h-12 px-xl py-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-transform duration-tap-response ease-tap-response active:scale-[0.97] hover:opacity-90">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">共有先を選択</span>
+        </a>
+      </div>
+    </footer>
+
+    <!-- Liquid Glass File Preview / Detail Sheet -->
+    <div id="file-preview-sheet" class="cvu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="file-preview-name" hidden>
+      <div class="w-full max-w-md mx-auto rounded-t-sheet squircle cvu-sheet-surface px-lg pt-sm pb-3xl flex flex-col gap-lg">
+        <div class="w-10 h-1 rounded-full bg-light-on-surface/20 dark:bg-dark-on-surface/25 mx-auto my-xs" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="squircle w-12 h-12 rounded-sm bg-light-primary/10 dark:bg-dark-tint/15 flex items-center justify-center shrink-0">
+              <span id="file-preview-icon" class="material-symbols-outlined text-2xl text-light-primary dark:text-dark-tint" aria-hidden="true">description</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h2 id="file-preview-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">Architecture_v4.pdf</h2>
+              <span id="file-preview-size" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-text-secondary dark:text-dark-text-secondary">18.4 MB</span>
+            </div>
+          </div>
+          <button id="file-preview-close" type="button" aria-label="閉じる" class="bg-white/10 inline-flex items-center justify-center shrink-0 w-12 h-12 rounded-full text-light-on-surface dark:text-dark-on-surface transition-transform duration-tap-response ease-spring active:scale-[0.94]">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="squircle rounded-md bg-light-surface dark:bg-dark-surface-elevated divide-y divide-light-separator dark:divide-dark-separator overflow-hidden">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">MIMEタイプ</span>
+            <span id="file-preview-mime" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">application/pdf</span>
+          </div>
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">更新日時</span>
+            <span id="file-preview-date" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">今日 14:22</span>
+          </div>
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">SHA-256</span>
+            <span id="file-preview-hash" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">sha256:9f84…e12c</span>
+          </div>
+        </div>
+        <button id="file-preview-remove" type="button" class="w-full min-h-12 px-xl py-md rounded-full bg-light-surface dark:bg-dark-surface-elevated text-light-error dark:text-dark-error font-label text-label-md transition-transform duration-tap-response active:scale-[0.98]">選択から外す</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const rows = document.querySelectorAll('.file-row');
+      const countEl = document.getElementById('selection-count');
+      const sizeEl = document.getElementById('selection-size');
+      const clearBtn = document.getElementById('clear-selection-btn');
+      const shareBtn = document.getElementById('share-cta');
+      const selectedStrip = document.getElementById('selected-strip');
+      const selectedChips = document.getElementById('selected-chips');
+      const categoryTabs = document.querySelectorAll('[role="tablist"] [role="tab"]');
+
+      let currentMb = 142.8, mbVel = 0, targetMb = 142.8, rafId = null, lastTs = 0;
+
+      function tickMb(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.032);
+        lastTs = ts;
+        const k = 400, c = 2 * Math.sqrt(k);
+        mbVel += (-k * (currentMb - targetMb) - c * mbVel) * dt;
+        currentMb += mbVel * dt;
+        sizeEl.textContent = '合計 ' + Math.max(0, currentMb).toFixed(1) + ' MB';
+        if (Math.abs(currentMb - targetMb) > 0.05 || Math.abs(mbVel) > 0.05) {
+          rafId = requestAnimationFrame(tickMb);
+        } else {
+          currentMb = targetMb; mbVel = 0; rafId = null; lastTs = 0;
+          sizeEl.textContent = '合計 ' + targetMb.toFixed(1) + ' MB';
+        }
+      }
+
+      const categoryTablist = document.getElementById('category-tablist');
+      const segTabs = Array.from(categoryTabs);
+      const listItems = Array.from(document.querySelectorAll('li[data-category]'));
+      const headingEl = document.getElementById('recent-files-heading');
+      const headingLabels = {
+        all: '最近使用した項目',
+        image: '写真',
+        video: '動画',
+        file: 'ファイル',
+        folder: 'フォルダ',
+        text: 'テキスト',
+        url: 'URL'
+      };
+
+      const segSpring = {
+        x: 0, vx: 0, tx: 0,
+        y: 0, w: 0, vw: 0, tw: 0,
+        h: 0,
+        glass: 0, vGlass: 0, tGlass: 0,
+        stretch: 0, vStretch: 0, tStretch: 0,
+        raf: null, lastTs: 0, ready: false, activeIdx: 0
+      };
+
+      function stepSpring(val, vel, target, stiffness, dampingRatio, dt) {
+        const damping = 2 * dampingRatio * Math.sqrt(stiffness);
+        const accel = -stiffness * (val - target) - damping * vel;
+        const nextVel = vel + accel * dt;
+        return [val + nextVel * dt, nextVel];
+      }
+
+      function applySegPill() {
+        categoryTablist.style.setProperty('--pill-x', segSpring.x.toFixed(2) + 'px');
+        categoryTablist.style.setProperty('--pill-y', segSpring.y.toFixed(2) + 'px');
+        categoryTablist.style.setProperty('--pill-w', segSpring.w.toFixed(2) + 'px');
+        categoryTablist.style.setProperty('--pill-h', segSpring.h.toFixed(2) + 'px');
+        categoryTablist.style.setProperty('--pill-glass', Math.max(0, Math.min(1, segSpring.glass)).toFixed(3));
+        categoryTablist.style.setProperty('--pill-stretch', Math.max(0, Math.min(1.4, segSpring.stretch)).toFixed(3));
+        categoryTablist.style.setProperty('--pill-ready', segSpring.ready ? '1' : '0');
+      }
+
+      function tickSeg(ts) {
+        if (!segSpring.lastTs) segSpring.lastTs = ts;
+        const dt = Math.min((ts - segSpring.lastTs) / 1000, 0.032);
+        segSpring.lastTs = ts;
+
+        [segSpring.x, segSpring.vx] = stepSpring(segSpring.x, segSpring.vx, segSpring.tx, 460, 0.78, dt);
+        [segSpring.w, segSpring.vw] = stepSpring(segSpring.w, segSpring.vw, segSpring.tw, 460, 0.82, dt);
+        [segSpring.glass, segSpring.vGlass] = stepSpring(segSpring.glass, segSpring.vGlass, segSpring.tGlass, 360, 0.85, dt);
+        [segSpring.stretch, segSpring.vStretch] = stepSpring(segSpring.stretch, segSpring.vStretch, segSpring.tStretch, 400, 0.80, dt);
+
+        applySegPill();
+
+        const settled =
+          Math.abs(segSpring.x - segSpring.tx) < 0.08 && Math.abs(segSpring.vx) < 0.5 &&
+          Math.abs(segSpring.w - segSpring.tw) < 0.08 && Math.abs(segSpring.vw) < 0.5 &&
+          Math.abs(segSpring.glass - segSpring.tGlass) < 0.005 && Math.abs(segSpring.vGlass) < 0.02 &&
+          Math.abs(segSpring.stretch - segSpring.tStretch) < 0.005 && Math.abs(segSpring.vStretch) < 0.02;
+
+        if (!settled) {
+          segSpring.raf = requestAnimationFrame(tickSeg);
+        } else {
+          segSpring.x = segSpring.tx;
+          segSpring.w = segSpring.tw;
+          segSpring.glass = segSpring.tGlass;
+          segSpring.stretch = segSpring.tStretch;
+          segSpring.vx = segSpring.vw = segSpring.vGlass = segSpring.vStretch = 0;
+          applySegPill();
+          segSpring.raf = null;
+          segSpring.lastTs = 0;
+        }
+      }
+
+      function ensureSegAnimating() {
+        if (reducedMotion.matches) {
+          segSpring.x = segSpring.tx;
+          segSpring.w = segSpring.tw;
+          segSpring.glass = segSpring.tGlass;
+          segSpring.stretch = segSpring.tStretch;
+          segSpring.vx = segSpring.vw = segSpring.vGlass = segSpring.vStretch = 0;
+          applySegPill();
+          return;
+        }
+        if (!segSpring.raf) {
+          segSpring.lastTs = 0;
+          segSpring.raf = requestAnimationFrame(tickSeg);
+        }
+      }
+
+      function getTabMetrics(idx) {
+        const btn = segTabs[idx];
+        return { x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight };
+      }
+
+      function selectCategory(idx, immediate) {
+        const clamped = Math.max(0, Math.min(segTabs.length - 1, idx));
+        const changed = segSpring.activeIdx !== clamped;
+        segSpring.activeIdx = clamped;
+
+        const activeTab = segTabs[clamped];
+        const cat = activeTab.getAttribute('data-cat') || 'all';
+
+        segTabs.forEach((t, i) => {
+          const active = i === clamped;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('text-light-primary', active);
+          t.classList.toggle('dark:text-dark-tint', active);
+          t.classList.toggle('text-light-text-secondary', !active);
+          t.classList.toggle('dark:text-dark-text-secondary', !active);
+        });
+
+        if (headingEl && headingLabels[cat]) {
+          headingEl.textContent = headingLabels[cat];
+        }
+        let visibleCount = 0;
+        listItems.forEach((li) => {
+          const itemCat = li.getAttribute('data-category');
+          const hide = cat !== 'all' && itemCat !== cat;
+          li.hidden = hide;
+          if (!hide) visibleCount += 1;
+        });
+        const emptyEl = document.getElementById('file-empty-state');
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        const m = getTabMetrics(clamped);
+        segSpring.y = m.y;
+        segSpring.h = m.h;
+        segSpring.tx = m.x;
+        segSpring.tw = m.w;
+        segSpring.tGlass = 0;
+        segSpring.tStretch = 0;
+        segSpring.ready = true;
+
+        if (!immediate && activeTab.scrollIntoView) {
+          activeTab.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        if (immediate || reducedMotion.matches) {
+          segSpring.x = m.x;
+          segSpring.w = m.w;
+          segSpring.glass = 0;
+          segSpring.stretch = 0;
+          applySegPill();
+        } else {
+          if (changed && navigator.vibrate) navigator.vibrate(8);
+          ensureSegAnimating();
+        }
+      }
+
+      let drag = null;
+      categoryTablist.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const firstM = getTabMetrics(0);
+        const lastM = getTabMetrics(segTabs.length - 1);
+        const curM = getTabMetrics(segSpring.activeIdx);
+        drag = {
+          id: e.pointerId,
+          startX: e.clientX,
+          lastX: e.clientX,
+          lastTime: performance.now(),
+          vx: 0,
+          moved: false,
+          startPillX: segSpring.ready ? segSpring.x : curM.x,
+          minX: firstM.x,
+          maxX: lastM.x
+        };
+        if (segSpring.raf) {
+          cancelAnimationFrame(segSpring.raf);
+          segSpring.raf = null;
+          segSpring.lastTs = 0;
+        }
+        categoryTablist.setPointerCapture(e.pointerId);
+        segSpring.tGlass = 1;
+        segSpring.glass = 0.85;
+        applySegPill();
+      });
+
+      categoryTablist.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.startX;
+        if (Math.abs(dx) > 6) drag.moved = true;
+
+        const now = performance.now();
+        const dt = Math.max((now - drag.lastTime) / 1000, 0.004);
+        const instVx = (e.clientX - drag.lastX) / dt;
+        drag.vx = drag.vx * 0.65 + instVx * 0.35;
+        drag.lastX = e.clientX;
+        drag.lastTime = now;
+
+        if (!drag.moved) return;
+
+        let rawX = drag.startPillX + dx;
+        if (rawX < drag.minX) {
+          rawX = drag.minX - (drag.minX - rawX) * 0.24;
+        } else if (rawX > drag.maxX) {
+          rawX = drag.maxX + (rawX - drag.maxX) * 0.24;
+        }
+
+        let nearestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < segTabs.length; i++) {
+          const m = getTabMetrics(i);
+          const dist = Math.abs(rawX + segSpring.w * 0.5 - (m.x + m.w * 0.5));
+          if (dist < bestDist) {
+            bestDist = dist;
+            nearestIdx = i;
+          }
+        }
+        if (nearestIdx !== segSpring.activeIdx) {
+          selectCategory(nearestIdx, true);
+        }
+
+        segSpring.x = rawX;
+        segSpring.tx = rawX;
+        segSpring.tw = getTabMetrics(nearestIdx).w;
+        segSpring.w = segSpring.tw;
+        segSpring.glass = 1;
+        segSpring.tGlass = 1;
+        segSpring.stretch = Math.min(1.2, Math.abs(drag.vx) / 1100);
+        segSpring.tStretch = segSpring.stretch;
+        applySegPill();
+      });
+
+      function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag;
+        drag = null;
+        try { categoryTablist.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        let targetIdx = segSpring.activeIdx;
+        if (d.moved) {
+          const projectedCenter = segSpring.x + segSpring.w * 0.5 + d.vx * 0.08;
+          let bestDist = Infinity;
+          for (let i = 0; i < segTabs.length; i++) {
+            const m = getTabMetrics(i);
+            const dist = Math.abs(projectedCenter - (m.x + m.w * 0.5));
+            if (dist < bestDist) {
+              bestDist = dist;
+              targetIdx = i;
+            }
+          }
+        } else {
+          const clickedTab = e.target.closest('[role="tab"]');
+          const clickedIdx = segTabs.indexOf(clickedTab);
+          if (clickedIdx >= 0) targetIdx = clickedIdx;
+        }
+        segSpring.vx = d.vx * 0.35;
+        selectCategory(targetIdx, false);
+      }
+
+      categoryTablist.addEventListener('pointerup', endDrag);
+      categoryTablist.addEventListener('pointercancel', endDrag);
+
+      segTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', (e) => {
+          if (e.detail === 0) selectCategory(idx, false);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + segTabs.length) % segTabs.length;
+            segTabs[nextIdx].focus();
+            selectCategory(nextIdx, false);
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => selectCategory(segSpring.activeIdx, true), { passive: true });
+      selectCategory(0, true);
+
+      function updateSummary() {
+        let count = 0;
+        let totalMb = 0;
+        const chipsHtml = [];
+        rows.forEach((row) => {
+          const selected = row.getAttribute('data-selected') === 'true';
+          const icon = row.querySelector('.check-icon');
+          if (selected) {
+            count += 1;
+            totalMb += parseFloat(row.getAttribute('data-size-mb') || '0');
+            icon.textContent = 'check_circle';
+            icon.style.fontVariationSettings = "'FILL' 1";
+            icon.classList.remove('text-light-text-tertiary', 'dark:text-dark-text-tertiary');
+            icon.classList.add('text-light-on-surface', 'dark:text-dark-on-surface');
+            const nameEl = row.querySelector('[data-design-text-token="body-md"]');
+            const metaEl = row.querySelector('[data-design-text-token="mono-sm"]');
+            const typeIconEl = row.querySelector('.material-symbols-outlined');
+            if (nameEl && typeIconEl) {
+              const fileName = nameEl.textContent.trim();
+              const iconName = typeIconEl.textContent.trim();
+              const metaText = metaEl ? metaEl.textContent.trim() : '';
+              const parts = metaText.split('·').map(s => s.trim());
+              const fileSize = parts[0] || (row.getAttribute('data-size-mb') + ' MB');
+              const fileDate = parts[1] || '今日';
+              chipsHtml.push(
+                '<button type="button" data-file-name="' + fileName + '" data-file-icon="' + iconName + '" data-file-size="' + fileSize + '" data-file-date="' + fileDate + '" class="selected-chip-btn squircle shrink-0 flex items-center gap-sm px-md py-sm min-h-12 rounded-sm bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-separator/40 dark:border-dark-separator/60 transition-transform duration-tap-response active:scale-[0.97]">' +
+                '<span class="material-symbols-outlined text-lg text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true">' + iconName + '</span>' +
+                '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">' + fileName + '</span>' +
+                '</button>'
+              );
+            }
+          } else {
+            icon.textContent = 'radio_button_unchecked';
+            icon.style.fontVariationSettings = "'FILL' 0";
+            icon.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+            icon.classList.add('text-light-text-tertiary', 'dark:text-dark-text-tertiary');
+          }
+        });
+        if (selectedStrip && selectedChips) {
+          selectedStrip.hidden = count === 0;
+          selectedChips.innerHTML = chipsHtml.join('');
+        }
+        countEl.textContent = count + '件を選択';
+        targetMb = totalMb;
+        if (reducedMotion.matches) {
+          currentMb = targetMb; mbVel = 0;
+          sizeEl.textContent = '合計 ' + targetMb.toFixed(1) + ' MB';
+        } else if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(tickMb);
+        }
+        shareBtn.disabled = count === 0;
+        shareBtn.classList.toggle('opacity-40', count === 0);
+      }
+
+      const previewSheet = document.getElementById('file-preview-sheet');
+      const previewIcon = document.getElementById('file-preview-icon');
+      const previewName = document.getElementById('file-preview-name');
+      const previewSize = document.getElementById('file-preview-size');
+      const previewMime = document.getElementById('file-preview-mime');
+      const previewDate = document.getElementById('file-preview-date');
+      const previewHash = document.getElementById('file-preview-hash');
+      const previewClose = document.getElementById('file-preview-close');
+      const previewRemove = document.getElementById('file-preview-remove');
+      let activePreviewFile = '';
+
+      const fileMetaMap = {
+        'Architecture_v4.pdf': { mime: 'application/pdf', hash: 'sha256:9f84…e12c' },
+        'Prototype_Demo.mov': { mime: 'video/quicktime', hash: 'sha256:3a71…b094' },
+        'Design_Assets_2025': { mime: 'inode/directory', hash: 'sha256:7c20…44a1' },
+        'IMG_4892_RAW.dng': { mime: 'image/x-adobe-dng', hash: 'sha256:5e18…9d3f' },
+        'Release_Notes.md': { mime: 'text/markdown', hash: 'sha256:1b42…6c08' }
+      };
+
+      function openPreviewSheet(btn) {
+        if (!previewSheet) return;
+        const name = btn.getAttribute('data-file-name') || '';
+        const icon = btn.getAttribute('data-file-icon') || 'description';
+        const size = btn.getAttribute('data-file-size') || '0 MB';
+        const date = btn.getAttribute('data-file-date') || '今日';
+        const meta = fileMetaMap[name] || { mime: 'application/octet-stream', hash: 'sha256:8d10…3f7a' };
+        activePreviewFile = name;
+        previewIcon.textContent = icon;
+        previewName.textContent = name;
+        previewSize.textContent = size;
+        previewDate.textContent = date;
+        previewMime.textContent = btn.getAttribute('data-file-mime') || meta.mime;
+        previewHash.textContent = btn.getAttribute('data-file-hash') || meta.hash;
+        previewSheet.hidden = false;
+      }
+
+      function closePreviewSheet() {
+        if (previewSheet) previewSheet.hidden = true;
+      }
+
+      if (selectedChips) {
+        selectedChips.addEventListener('click', (e) => {
+          const btn = e.target.closest('.selected-chip-btn');
+          if (btn) openPreviewSheet(btn);
+        });
+      }
+      if (previewClose) previewClose.addEventListener('click', closePreviewSheet);
+      if (previewSheet) {
+        previewSheet.addEventListener('click', (e) => {
+          if (e.target === previewSheet) closePreviewSheet();
+        });
+      }
+      if (previewRemove) {
+        previewRemove.addEventListener('click', () => {
+          rows.forEach((row) => {
+            const nameEl = row.querySelector('[data-design-text-token="body-md"]');
+            if (nameEl && nameEl.textContent.trim() === activePreviewFile) {
+              row.setAttribute('data-selected', 'false');
+            }
+          });
+          updateSummary();
+          closePreviewSheet();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && previewSheet && !previewSheet.hidden) closePreviewSheet();
+      });
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const isSelected = row.getAttribute('data-selected') === 'true';
+          row.setAttribute('data-selected', isSelected ? 'false' : 'true');
+          updateSummary();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        rows.forEach((row) => row.setAttribute('data-selected', 'false'));
+        updateSummary();
+      });
+    })();
+  </script>
+  <script>/* ==========================================================================
+   CVU2D — Apple SF Symbols Vector Renderer (24x24, 1.85px Round Stroke)
+   Replaces .material-symbols-outlined glyphs with SF Symbols-proportioned SVGs
+   while preserving exact 1em x 1em bounds, color inheritance, and FILL state.
+   ========================================================================== */
+(function () {
+  if (window.__cvuSfSymbolsLoaded) return;
+  window.__cvuSfSymbolsLoaded = true;
+
+  // Ensure all numeric/mono tokens render with SF Pro Tabular Figures
+  const style = document.createElement('style');
+  style.textContent = `
+    .font-mono, [data-design-text-token^="mono"] {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .material-symbols-outlined.sf-rendered {
+      font-family: inherit !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.sf-rendered > svg {
+      width: 1em;
+      height: 1em;
+      display: block;
+      flex-shrink: 0;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const S = 'fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"';
+  const F = 'fill="currentColor"';
+
+  const ICONS = {
+    // plus
+    add: {
+      outline: `<path ${S} d="M12 4.75v14.5M4.75 12h14.5"/>`,
+      fill: `<path ${S} stroke-width="2.1" d="M12 4.75v14.5M4.75 12h14.5"/>`
+    },
+    // chevron.backward
+    arrow_back_ios_new: {
+      outline: `<path ${S} stroke-width="2.1" d="M15 4.75L7.75 12 15 19.25"/>`,
+      fill: `<path ${S} stroke-width="2.3" d="M15 4.75L7.75 12 15 19.25"/>`
+    },
+    // chevron.right
+    chevron_right: {
+      outline: `<path ${S} stroke-width="2.1" d="M9.25 5.25L16 12l-6.75 6.75"/>`,
+      fill: `<path ${S} stroke-width="2.3" d="M9.25 5.25L16 12l-6.75 6.75"/>`
+    },
+    // chevron.down
+    expand_more: {
+      outline: `<path ${S} stroke-width="2.1" d="M5.25 9.25L12 16l6.75-6.75"/>`,
+      fill: `<path ${S} stroke-width="2.3" d="M5.25 9.25L12 16l6.75-6.75"/>`
+    },
+    // xmark
+    close: {
+      outline: `<path ${S} stroke-width="2.0" d="M6 6l12 12M18 6L6 18"/>`,
+      fill: `<path ${S} stroke-width="2.2" d="M6 6l12 12M18 6L6 18"/>`
+    },
+    // checkmark.circle / checkmark.circle.fill
+    check_circle: {
+      outline: `<circle ${S} cx="12" cy="12" r="9.25"/><path ${S} d="M8.5 12.4l2.35 2.35 4.75-5.25"/>`,
+      fill: `<path ${F} d="M12 2.25A9.75 9.75 0 1 0 21.75 12 9.76 9.76 0 0 0 12 2.25Zm4.42 7.82-5.15 5.7a.9.9 0 0 1-1.31.03l-2.55-2.55a.9.9 0 1 1 1.27-1.27l1.88 1.88 4.52-5a.9.9 0 1 1 1.34 1.21Z"/>`
+    },
+    // circle
+    radio_button_unchecked: {
+      outline: `<circle ${S} cx="12" cy="12" r="9.25"/>`,
+      fill: `<circle ${F} cx="12" cy="12" r="9.5"/>`
+    },
+    // dot.radiowaves.left.and.right (AirDrop / Home tab)
+    wifi_tethering: {
+      outline: `<circle ${F} cx="12" cy="12" r="1.75"/><path ${S} d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/>`,
+      fill: `<circle ${F} cx="12" cy="12" r="2.2"/><path ${S} stroke-width="2.15" d="M8.5 8.5a4.95 4.95 0 0 0 0 7M15.5 8.5a4.95 4.95 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/>`
+    },
+    // clock.arrow.circlepath / clock.fill (History tab)
+    history: {
+      outline: `<path ${S} d="M3.5 12a8.5 8.5 0 1 0 2.5-6.01L3.5 8.5"/><path ${S} d="M3.5 4.25V8.5h4.25"/><path ${S} d="M12 7.5v4.75l3.2 1.9"/>`,
+      fill: `<path ${F} d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 12 2.5Zm3.85 11.95a.9.9 0 0 1-1.24.3l-3.1-1.85a.9.9 0 0 1-.44-.77V7.4a.9.9 0 1 1 1.8 0v4.22l2.68 1.6a.9.9 0 0 1 .3 1.23Z"/>`
+    },
+    // laptopcomputer.and.iphone (Devices tab)
+    devices: {
+      outline: `<path ${S} d="M3.25 14.5V6.75A1.75 1.75 0 0 1 5 5h10.5a1.75 1.75 0 0 1 1.75 1.75V8.5"/><path ${S} d="M2 15.75h10.5"/><rect ${S} x="14.25" y="9" width="7" height="10.75" rx="1.6"/><path ${S} d="M17.25 17.25h1"/>`,
+      fill: `<path ${F} d="M5 4.25A2.5 2.5 0 0 0 2.5 6.75v7.5h10V10a2.5 2.5 0 0 1 2.5-2.5h3V6.75A2.5 2.5 0 0 0 15.5 4.25H5Zm-3 11.5a.9.9 0 0 0 0 1.8h10.5v-1.8H2Zm13-6.5a1.6 1.6 0 0 0-1.6 1.6v8.5a1.6 1.6 0 0 0 1.6 1.6h4.8a1.6 1.6 0 0 0 1.6-1.6v-8.5a1.6 1.6 0 0 0-1.6-1.6H15Zm1.75 8.85h1.3a.65.65 0 1 1 0 1.3h-1.3a.65.65 0 1 1 0-1.3Z"/>`
+    },
+    // laptopcomputer
+    laptop_mac: {
+      outline: `<rect ${S} x="4.25" y="5" width="15.5" height="10.75" rx="1.6"/><path ${S} d="M2.25 18.25h19.5"/>`,
+      fill: `<rect ${F} x="3.75" y="4.5" width="16.5" height="11.5" rx="1.8"/><path ${S} stroke-width="2" d="M2.25 18.25h19.5"/>`
+    },
+    laptop_chromebook: {
+      outline: `<rect ${S} x="4.25" y="5" width="15.5" height="10.75" rx="1.6"/><path ${S} d="M2.25 18.25h19.5"/>`,
+      fill: `<rect ${F} x="3.75" y="4.5" width="16.5" height="11.5" rx="1.8"/><path ${S} stroke-width="2" d="M2.25 18.25h19.5"/>`
+    },
+    // ipad
+    tablet_mac: {
+      outline: `<rect ${S} x="5" y="2.75" width="14" height="18.5" rx="2.1"/><path ${S} d="M10.75 18.5h2.5"/>`,
+      fill: `<path ${F} d="M7.1 2.25A2.6 2.6 0 0 0 4.5 4.85v14.3a2.6 2.6 0 0 0 2.6 2.6h9.8a2.6 2.6 0 0 0 2.6-2.6V4.85a2.6 2.6 0 0 0-2.6-2.6H7.1Zm3.65 15.6h2.5a.65.65 0 1 1 0 1.3h-2.5a.65.65 0 1 1 0-1.3Z"/>`
+    },
+    // desktopcomputer
+    desktop_windows: {
+      outline: `<rect ${S} x="2.75" y="4" width="18.5" height="12.5" rx="1.8"/><path ${S} d="M12 16.5v3.25M8.25 19.75h7.5"/>`,
+      fill: `<rect ${F} x="2.25" y="3.5" width="19.5" height="13.25" rx="2"/><path ${S} stroke-width="2" d="M12 16.5v3.25M8.25 19.75h7.5"/>`
+    },
+    // iphone
+    smartphone: {
+      outline: `<rect ${S} x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path ${S} d="M10.5 18.5h3M10.25 5.25h3.5"/>`,
+      fill: `<path ${F} d="M8.9 2A2.9 2.9 0 0 0 6 4.9v14.2A2.9 2.9 0 0 0 8.9 22h6.2a2.9 2.9 0 0 0 2.9-2.9V4.9A2.9 2.9 0 0 0 15.1 2H8.9Zm1.35 2.5h3.5a.65.65 0 1 1 0 1.3h-3.5a.65.65 0 1 1 0-1.3Zm.25 13.5h3a.65.65 0 1 1 0 1.3h-3a.65.65 0 1 1 0-1.3Z"/>`
+    },
+    // qrcode.viewfinder
+    qr_code_scanner: {
+      outline: `<path ${S} d="M3.5 7.5V5.25A1.75 1.75 0 0 1 5.25 3.5H7.5M16.5 3.5h2.25a1.75 1.75 0 0 1 1.75 1.75V7.5M20.5 16.5v2.25a1.75 1.75 0 0 1-1.75 1.75H16.5M7.5 20.5H5.25a1.75 1.75 0 0 1-1.75-1.75V16.5"/><rect ${S} x="7.25" y="7.25" width="3.5" height="3.5" rx="0.6"/><rect ${S} x="13.25" y="7.25" width="3.5" height="3.5" rx="0.6"/><rect ${S} x="7.25" y="13.25" width="3.5" height="3.5" rx="0.6"/><path ${S} d="M13.5 13.5h1.5v1.5M16.75 13.5v3.25h-3.25"/>`,
+      fill: `<path ${S} stroke-width="2" d="M3.5 7.5V5.25A1.75 1.75 0 0 1 5.25 3.5H7.5M16.5 3.5h2.25a1.75 1.75 0 0 1 1.75 1.75V7.5M20.5 16.5v2.25a1.75 1.75 0 0 1-1.75 1.75H16.5M7.5 20.5H5.25a1.75 1.75 0 0 1-1.75-1.75V16.5"/><rect ${F} x="7" y="7" width="4" height="4" rx="0.8"/><rect ${F} x="13" y="7" width="4" height="4" rx="0.8"/><rect ${F} x="7" y="13" width="4" height="4" rx="0.8"/><path ${S} stroke-width="2" d="M13.75 13.75h1.25v1.25M16.75 13.75v3h-3"/>`
+    },
+    // slider.horizontal.3
+    tune: {
+      outline: `<path ${S} d="M4 6.5h16M4 12h16M4 17.5h16"/><circle fill="currentColor" cx="8.5" cy="6.5" r="1.8"/><circle fill="currentColor" cx="15.5" cy="12" r="1.8"/><circle fill="currentColor" cx="10.5" cy="17.5" r="1.8"/>`,
+      fill: `<path ${S} stroke-width="2" d="M4 6.5h16M4 12h16M4 17.5h16"/><circle fill="currentColor" cx="8.5" cy="6.5" r="2.1"/><circle fill="currentColor" cx="15.5" cy="12" r="2.1"/><circle fill="currentColor" cx="10.5" cy="17.5" r="2.1"/>`
+    },
+    // doc.on.clipboard
+    content_paste: {
+      outline: `<path ${S} d="M9 4.5H7.25A1.75 1.75 0 0 0 5.5 6.25v12.5c0 .97.78 1.75 1.75 1.75h9.5a1.75 1.75 0 0 0 1.75-1.75V6.25a1.75 1.75 0 0 0-1.75-1.75H15"/><rect ${S} x="9" y="3" width="6" height="3" rx="1"/><path ${S} d="M9 10.5h6M9 14.25h4.25"/>`,
+      fill: `<path ${F} d="M9.5 2.5A1.5 1.5 0 0 0 8 4v.5H7.25A2.25 2.25 0 0 0 5 6.75v12A2.25 2.25 0 0 0 7.25 21h9.5A2.25 2.25 0 0 0 19 18.75v-12A2.25 2.25 0 0 0 16.75 4.5H16V4a1.5 1.5 0 0 0-1.5-1.5h-5Z"/>`
+    },
+    // link
+    link: {
+      outline: `<path ${S} d="M9.75 14.25l4.5-4.5M8.25 9.75l-2 2a3.54 3.54 0 0 0 5 5l2-2M15.75 14.25l2-2a3.54 3.54 0 0 0-5-5l-2 2"/>`,
+      fill: `<path ${S} stroke-width="2.1" d="M9.75 14.25l4.5-4.5M8.25 9.75l-2 2a3.54 3.54 0 0 0 5 5l2-2M15.75 14.25l2-2a3.54 3.54 0 0 0-5-5l-2 2"/>`
+    },
+    // doc.text
+    article: {
+      outline: `<path ${S} d="M6.5 3.25h7.25l4.75 4.75v11.25a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19.25V4.75a1.5 1.5 0 0 1 1.5-1.5Z"/><path ${S} d="M13.5 3.5v4.75h4.75M8.5 12h7M8.5 15.5h5"/>`,
+      fill: `<path ${F} d="M6.5 2.75A2 2 0 0 0 4.5 4.75v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.4a2 2 0 0 0-.59-1.41l-3.65-3.65a2 2 0 0 0-1.41-.59H6.5Z"/>`
+    },
+    // doc
+    description: {
+      outline: `<path ${S} d="M6.5 3.25h7.25l4.75 4.75v11.25a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19.25V4.75a1.5 1.5 0 0 1 1.5-1.5Z"/><path ${S} d="M13.5 3.5v4.75h4.75M8.5 12h7M8.5 15.5h4.5"/>`,
+      fill: `<path ${F} d="M6.5 2.75A2 2 0 0 0 4.5 4.75v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.4a2 2 0 0 0-.59-1.41l-3.65-3.65a2 2 0 0 0-1.41-.59H6.5Z"/>`
+    },
+    // folder
+    folder: {
+      outline: `<path ${S} d="M3.25 7.25A1.75 1.75 0 0 1 5 5.5h3.9l1.85 2H19a1.75 1.75 0 0 1 1.75 1.75v8A1.75 1.75 0 0 1 19 19H5a1.75 1.75 0 0 1-1.75-1.75v-10Z"/>`,
+      fill: `<path ${F} d="M5 4.75A2.25 2.25 0 0 0 2.75 7v10.25A2.25 2.25 0 0 0 5 19.5h14a2.25 2.25 0 0 0 2.25-2.25v-8A2.25 2.25 0 0 0 19 7h-7.85L9.3 5a2.25 2.25 0 0 0-1.65-.25H5Z"/>`
+    },
+    // photo
+    image: {
+      outline: `<rect ${S} x="3.25" y="4.5" width="17.5" height="15" rx="2.2"/><circle ${F} cx="8.25" cy="9.25" r="1.4"/><path ${S} d="M4.25 17l4.6-4.6a1.2 1.2 0 0 1 1.7 0l2.4 2.4 2.3-2.3a1.2 1.2 0 0 1 1.7 0l3 3"/>`,
+      fill: `<path ${F} d="M5.45 4A2.7 2.7 0 0 0 2.75 6.7v10.6A2.7 2.7 0 0 0 5.45 20h13.1a2.7 2.7 0 0 0 2.7-2.7V6.7A2.7 2.7 0 0 0 18.55 4H5.45Z"/>`
+    },
+    // film
+    movie: {
+      outline: `<rect ${S} x="3.25" y="4.5" width="17.5" height="15" rx="2.2"/><path ${S} d="M7.5 4.5v15M16.5 4.5v15M3.25 9.5H7.5M3.25 14.5H7.5M16.5 9.5h4.25M16.5 14.5h4.25"/>`,
+      fill: `<rect ${F} x="2.75" y="4" width="18.5" height="16" rx="2.4"/>`
+    },
+    // camera
+    photo_camera: {
+      outline: `<path ${S} d="M4 7.75h2.5l1.6-2.25h7.8l1.6 2.25H20a1.75 1.75 0 0 1 1.75 1.75v8.25A1.75 1.75 0 0 1 20 19.5H4a1.75 1.75 0 0 1-1.75-1.75V9.5A1.75 1.75 0 0 1 4 7.75Z"/><circle ${S} cx="12" cy="13.25" r="3.5"/>`,
+      fill: `<path ${F} d="M8.1 5a1.5 1.5 0 0 0-1.22.63L5.7 7.25H4a2.25 2.25 0 0 0-2.25 2.25v8.25A2.25 2.25 0 0 0 4 20h16a2.25 2.25 0 0 0 2.25-2.25V9.5A2.25 2.25 0 0 0 20 7.25h-1.7l-1.18-1.62A1.5 1.5 0 0 0 15.9 5H8.1Zm3.9 4.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5Z"/>`
+    },
+    // flashlight.on.fill / flashlight.off.fill
+    flashlight_on: {
+      outline: `<path ${S} d="M8.5 3.5h7v3.25l-1.75 2.5v10.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V9.25L8.5 6.75V3.5Z"/><circle ${F} cx="12" cy="12.5" r="1"/>`,
+      fill: `<path ${F} d="M8 3.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75v3.4c0 .27-.08.53-.24.75l-1.51 2.15v10.2a1.25 1.25 0 0 1-1.25 1.25h-2a1.25 1.25 0 0 1-1.25-1.25V9.55L8.24 7.4A1.3 1.3 0 0 1 8 6.65v-3.4Z"/>`
+    },
+    // arrow.up.right
+    north_east: {
+      outline: `<path ${S} stroke-width="2" d="M7 17L17 7M9.5 7H17v7.5"/>`,
+      fill: `<path ${S} stroke-width="2.2" d="M7 17L17 7M9.5 7H17v7.5"/>`
+    },
+    // arrow.down.left
+    south_west: {
+      outline: `<path ${S} stroke-width="2" d="M17 7L7 17M14.5 17H7V9.5"/>`,
+      fill: `<path ${S} stroke-width="2.2" d="M17 7L7 17M14.5 17H7V9.5"/>`
+    },
+    // paperplane
+    send: {
+      outline: `<path ${S} d="M20.25 3.75L10.5 13.5M20.25 3.75l-6.25 16.5-3.5-6.75-6.75-3.5 16.5-6.25Z"/>`,
+      fill: `<path ${F} d="M20.85 3.15a1 1 0 0 1 .26 1.06l-6.15 16.3a1 1 0 0 1-1.82.12l-3.22-6.21-6.21-3.22a1 1 0 0 1 .12-1.82l16.3-6.15a1 1 0 0 1 .72-.08Z"/>`
+    },
+    // arrow.triangle.2.circlepath
+    sync: {
+      outline: `<path ${S} d="M4.5 9.5A7.75 7.75 0 0 1 17.5 6.5L19.5 8.5M19.5 4.75V8.5h-3.75M19.5 14.5a7.75 7.75 0 0 1-13 3L4.5 15.5M4.5 19.25V15.5h3.75"/>`,
+      fill: `<path ${S} stroke-width="2.1" d="M4.5 9.5A7.75 7.75 0 0 1 17.5 6.5L19.5 8.5M19.5 4.75V8.5h-3.75M19.5 14.5a7.75 7.75 0 0 1-13 3L4.5 15.5M4.5 19.25V15.5h3.75"/>`
+    },
+    // exclamationmark.triangle / externaldrive.badge.exclamationmark
+    sd_card_alert: {
+      outline: `<path ${S} d="M10.45 4.45L3.3 17a1.75 1.75 0 0 0 1.52 2.62h14.36A1.75 1.75 0 0 0 20.7 17L13.55 4.45a1.78 1.78 0 0 0-3.1 0Z"/><path ${S} d="M12 9.5v4.25"/><circle ${F} cx="12" cy="16.5" r="1.1"/>`,
+      fill: `<path ${F} d="M10.22 4.12a2.05 2.05 0 0 1 3.56 0l7.15 12.55A2.05 2.05 0 0 1 19.15 19.75H4.85a2.05 2.05 0 0 1-1.78-3.08L10.22 4.12Z"/>`
+    },
+    // wifi.slash
+    wifi_off: {
+      outline: `<path ${S} d="M8.5 15.6a5 5 0 0 1 7 0M5.3 12.3a9.5 9.5 0 0 1 13.4 0M2.5 9a13.8 13.8 0 0 1 19 0M4 4l16 16"/><circle ${F} cx="12" cy="18.75" r="1.25"/>`,
+      fill: `<path ${S} stroke-width="2.1" d="M8.5 15.6a5 5 0 0 1 7 0M5.3 12.3a9.5 9.5 0 0 1 13.4 0M2.5 9a13.8 13.8 0 0 1 19 0M4 4l16 16"/><circle ${F} cx="12" cy="18.75" r="1.4"/>`
+    }
+  };
+
+  function isFilled(el) {
+    const fvs = (el.style && el.style.fontVariationSettings) || el.getAttribute('style') || '';
+    return /['"]?FILL['"]?\s*1/.test(fvs);
+  }
+
+  function renderElement(el) {
+    if (!el || !el.classList || !el.classList.contains('material-symbols-outlined')) return;
+    let name = el.dataset.sfSymbol;
+    if (!name) {
+      const raw = el.textContent.trim();
+      if (!raw || raw.includes('\n')) return;
+      name = raw;
+      el.dataset.sfSymbol = name;
+    } else if (!el.querySelector('svg') && el.textContent.trim() && ICONS[el.textContent.trim()]) {
+      name = el.textContent.trim();
+      el.dataset.sfSymbol = name;
+    }
+    const def = ICONS[name];
+    if (!def) return;
+    const filled = isFilled(el);
+    const key = name + (filled ? ':1' : ':0');
+    if (el.dataset.sfRenderedKey === key && el.querySelector('svg')) return;
+    el.dataset.sfRenderedKey = key;
+    el.classList.add('sf-rendered');
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${filled ? def.fill : def.outline}</svg>`;
+  }
+
+  function renderAll() {
+    document.querySelectorAll('.material-symbols-outlined').forEach(renderElement);
+  }
+
+  window.cvuUpdateSfSymbol = renderElement;
+  window.cvuRenderAllSfSymbols = renderAll;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderAll, { once: true });
+  } else {
+    renderAll();
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === 'attributes' && m.attributeName === 'style') {
+        renderElement(m.target);
+      } else if (m.type === 'childList') {
+        if (m.target && m.target.classList && m.target.classList.contains('material-symbols-outlined')) {
+          if (!m.target.querySelector('svg')) {
+            const raw = m.target.textContent.trim();
+            if (raw && ICONS[raw]) m.target.dataset.sfSymbol = raw;
+            renderElement(m.target);
+          }
+        }
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) {
+            if (n.classList && n.classList.contains('material-symbols-outlined')) renderElement(n);
+            n.querySelectorAll && n.querySelectorAll('.material-symbols-outlined').forEach(renderElement);
+          }
+        });
+      }
+    }
+  });
+
+  if (document.body) {
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['style']
+    });
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      observer.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['style']
+      });
+    }, { once: true });
+  }
+})();
+</script>
+  <script>/* ==========================================================================
+   CVU2D — iOS 27 Navigation, Scroll Edge Observer & Left-Edge Swipe-Back
+   ========================================================================== */
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function triggerAnchorNav(href) {
+    if (!href) return;
+    const a = document.createElement('a');
+    a.href = href;
+    a.setAttribute('data-cvu-synthetic-nav', 'true');
+    a.style.position = 'fixed';
+    a.style.left = '-9999px';
+    a.style.width = '1px';
+    a.style.height = '1px';
+    a.style.opacity = '0';
+    a.style.pointerEvents = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => a.remove(), 50);
+  }
+
+  function navigateTo(href, direction) {
+    if (!href) return;
+    if (reducedMotion.matches) {
+      triggerAnchorNav(href);
+      return;
+    }
+    const root = document.querySelector('.cvu-page-root') || document.body;
+    root.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+    if (direction === 'back') {
+      root.style.transform = 'translate3d(42%, 0, 0)';
+      root.style.opacity = '0.7';
+    } else if (direction === 'dismiss') {
+      root.style.transform = 'translate3d(0, 48px, 0)';
+      root.style.opacity = '0';
+    } else {
+      root.style.transform = 'translate3d(-18%, 0, 0)';
+      root.style.opacity = '0.85';
+    }
+    setTimeout(() => {
+      triggerAnchorNav(href);
+    }, 150);
+  }
+
+  function goBack(fallbackHref) {
+    const target = fallbackHref || document.querySelector('.cvu-page-root')?.getAttribute('data-back-href') || '../home/Home.html';
+    navigateTo(target, 'back');
+  }
+
+  window.CVUNav = {
+    navigateTo,
+    goBack
+  };
+
+  function init() {
+    // 1. Scroll Edge & Inline Title Observer
+    const navShell = document.getElementById('cvu-nav-shell') || document.getElementById('sticky-header');
+    if (navShell) {
+      const syncScroll = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        navShell.setAttribute('data-scrolled', y > 24 ? 'true' : 'false');
+      };
+      window.addEventListener('scroll', syncScroll, { passive: true });
+      syncScroll();
+    }
+
+    // 2. Wire [data-nav-href] & [data-nav-back] (skip native <a href> so Stitch srcDoc intercepts trusted clicks)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cvu-synthetic-nav]')) return;
+
+      const backBtn = e.target.closest('[data-nav-back]');
+      if (backBtn) {
+        if (backBtn.tagName === 'A' && backBtn.hasAttribute('href')) return;
+        e.preventDefault();
+        const fallback = backBtn.getAttribute('data-nav-back');
+        const transition = backBtn.getAttribute('data-nav-transition') || 'back';
+        if (transition === 'dismiss' && fallback) {
+          navigateTo(fallback, 'dismiss');
+        } else {
+          goBack(fallback || null);
+        }
+        return;
+      }
+
+      const navTarget = e.target.closest('[data-nav-href]');
+      if (navTarget) {
+        if (navTarget.tagName === 'A' && navTarget.hasAttribute('href')) return;
+        // Ignore if user clicked an inner interactive control that isn't the navTarget
+        const innerBtn = e.target.closest('button, a, [role="switch"]');
+        if (innerBtn && innerBtn !== navTarget && navTarget.contains(innerBtn)) {
+          return;
+        }
+        const href = navTarget.getAttribute('data-nav-href');
+        if (href) {
+          e.preventDefault();
+          const dir = navTarget.getAttribute('data-nav-transition') || 'push';
+          navigateTo(href, dir);
+        }
+      }
+    });
+
+    // 3. Interactive 1:1 Left-Edge Swipe-Back Gesture
+    const root = document.querySelector('.cvu-page-root');
+    const backEl = document.querySelector('[data-nav-back]');
+    const swipeEnabled = root && (root.getAttribute('data-swipe-back') === 'true' || !!backEl);
+    if (!root || !swipeEnabled) return;
+
+    const fallbackHref = root.getAttribute('data-back-href') || (backEl && (backEl.getAttribute('data-nav-back') || backEl.getAttribute('href'))) || '';
+    let tracking = false;
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let velX = 0;
+    let pointerId = null;
+
+    root.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const rect = root.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      if (localX > 32 || localX < 0) return;
+
+      tracking = true;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastX = e.clientX;
+      lastT = performance.now();
+      dx = 0;
+      velX = 0;
+      root.style.transition = 'none';
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!tracking || e.pointerId !== pointerId) return;
+      const curX = e.clientX;
+      const curY = e.clientY;
+      const deltaX = curX - startX;
+      const deltaY = Math.abs(curY - startY);
+
+      if (deltaX < 0 || (dx === 0 && deltaY > Math.abs(deltaX) * 1.2)) {
+        if (deltaY > 14 && dx === 0) {
+          tracking = false;
+        }
+        return;
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT);
+      velX = (curX - lastX) / dt;
+      lastX = curX;
+      lastT = now;
+      dx = Math.max(0, deltaX);
+
+      root.style.transform = `translate3d(${dx}px, 0, 0)`;
+      root.style.boxShadow = dx > 2 ? '-12px 0 32px rgba(0, 0, 0, 0.28)' : '';
+    }, { passive: true });
+
+    function finishSwipe(e) {
+      if (!tracking || (e && e.pointerId !== pointerId)) return;
+      tracking = false;
+      const width = root.getBoundingClientRect().width || 390;
+      const shouldCommit = dx > width * 0.30 || (dx > 36 && velX > 0.45);
+
+      if (shouldCommit) {
+        root.style.transition = reducedMotion.matches
+          ? 'none'
+          : 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease';
+        root.style.transform = `translate3d(${width}px, 0, 0)`;
+        root.style.opacity = '0.85';
+        setTimeout(() => {
+          triggerAnchorNav(fallbackHref || '../home/Home.html');
+        }, reducedMotion.matches ? 0 : 180);
+      } else {
+        root.style.transition = reducedMotion.matches
+          ? 'none'
+          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
+        root.style.transform = 'translate3d(0, 0, 0)';
+        setTimeout(() => {
+          root.style.boxShadow = '';
+        }, 320);
+      }
+      dx = 0;
+    }
+
+    window.addEventListener('pointerup', finishSwipe);
+    window.addEventListener('pointercancel', finishSwipe);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+</body></html>
